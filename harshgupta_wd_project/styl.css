@@ -1,0 +1,146 @@
+/* =========================================================
+   PHOENIX GYM — Sector 22, Rohini
+   Custom Stylesheet (styl.css)
+   ========================================================= */
+
+:root {
+  --bg-obsidian: #0B0B0D;
+  --bg-graphite: #141418;
+  --bg-charcoal: #1C1C22;
+  --text-primary: #F4F4F0;
+  --text-secondary: #9A9AA2;
+  --accent-ember: #FF4D2D;
+  --accent-volt: #C8FF00;
+  --border-hairline: rgba(255, 255, 255, 0.10);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-obsidian);
+  color: var(--text-primary);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle Film Grain Overlay */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Custom Magnetic Cursor (Desktop Only) */
+@media (hover: hover) and (pointer: fine) {
+  .custom-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 14px;
+    height: 14px;
+    background-color: var(--accent-ember);
+    border-radius: 9999px;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: width 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+                height 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+                background-color 0.25s ease,
+                mix-blend-mode 0.25s ease;
+    mix-blend-mode: difference;
+  }
+
+  .custom-cursor.cursor-hover {
+    width: 56px;
+    height: 56px;
+    background-color: var(--accent-volt);
+  }
+}
+
+@media (hover: none) {
+  .custom-cursor {
+    display: none !important;
+  }
+}
+
+/* Editorial Image Treatment */
+.editorial-img {
+  filter: contrast(1.06) saturate(0.92);
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), filter 0.7s ease;
+}
+
+.group:hover .editorial-img {
+  transform: scale(1.04);
+  filter: contrast(1.1) saturate(1.02);
+}
+
+/* Infinite Dual-Track Marquee */
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Scroll Reveal States */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Outlined Brutalist Display Text */
+.text-stroke {
+  -webkit-text-stroke: 1.5px rgba(244, 244, 240, 0.22);
+  color: transparent;
+}
+
+.text-stroke-ember {
+  -webkit-text-stroke: 1.5px #FF4D2D;
+  color: transparent;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B0B0D;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2A2A32;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FF4D2D;
+}

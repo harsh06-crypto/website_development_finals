@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PHOENIX GYM — Sector 22, Rohini | Strength, Personal Training, Zumba & Dance</title>
+  <meta name="description" content="PHOENIX GYM in Sector 22, Rohini, Delhi. A chill, judgment-free fitness space with cooperative trainers, modern strength equipment, personal training, Zumba, and Dance classes for ages 15+." />
+
+  <!-- Google Fonts: Anton, Syne, Plus Jakarta Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0B0B0D',
+            graphite: '#141418',
+            charcoal: '#1C1C22',
+            ash: '#9A9AA2',
+            offwhite: '#F4F4F0',
+            ember: '#FF4D2D',
+            volt: '#C8FF00',
+          },
+          fontFamily: {
+            display: ['Anton', 'sans-serif'],
+            syne: ['Syne', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          letterSpacing: {
+            tightest: '-0.03em',
+            eyebrow: '0.14em',
+          },
+          lineHeight: {
+            brutal: '0.92',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Relative Stylesheet -->
+  <link rel="stylesheet" href="./styl.css" />
+</head>
+<body class="bg-obsidian text-offwhite selection:bg-ember selection:text-obsidian">
+  <!-- Film Grain & Magnetic Cursor -->
+  <div class="noise-overlay" aria-hidden="true"></div>
+  <div id="custom-cursor" class="custom-cursor" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       1. STICKY HEADER & NAVIGATION
+  ========================================================== -->
+  <header id="site-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-transparent">
+    <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 h-20 flex items-center justify-between">
+      <!-- Brand Wordmark -->
+      <a href="#top" class="flex items-center gap-3 group cursor-target">
+        <span class="w-9 h-9 bg-ember text-obsidian flex items-center justify-center font-display text-xl tracking-tight transition-transform duration-300 group-hover:rotate-6">
+          P
+        </span>
+        <div class="flex flex-col">
+          <span class="font-display text-2xl tracking-tight leading-none text-offwhite">PHOENIX GYM</span>
+          <span class="font-mono text-[10px] tracking-eyebrow uppercase text-ash mt-0.5">SEC 22 · ROHINI</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-9 font-mono text-xs uppercase tracking-eyebrow text-ash">
+        <a href="#vibe" class="hover:text-offwhite transition-colors cursor-target">The Vibe</a>
+        <a href="#disciplines" class="hover:text-offwhite transition-colors cursor-target">Disciplines</a>
+        <a href="#youth-fit" class="hover:text-offwhite transition-colors cursor-target">15+ Lifestyle</a>
+        <a href="#schedule" class="hover:text-offwhite transition-colors cursor-target">Schedule</a>
+        <a href="#community" class="hover:text-offwhite transition-colors cursor-target">Community</a>
+      </nav>
+
+      <!-- Header Actions -->
+      <div class="flex items-center gap-3">
+        <a href="https://www.instagram.com/phoenixgymrohini/" target="_blank" rel="noopener noreferrer"
+           aria-label="Phoenix Gym Rohini Instagram"
+           class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2.5 border border-white/15 text-xs font-mono uppercase tracking-eyebrow text-offwhite hover:border-volt hover:text-volt transition-colors cursor-target">
+          <span>@phoenixgymrohini</span>
+        </a>
+        <button onclick="openTrialModal('Free Day Pass')"
+                class="bg-ember hover:bg-volt text-obsidian font-mono font-semibold text-xs uppercase tracking-eyebrow px-5 py-3 transition-colors duration-300 cursor-target">
+          Free Trial Pass
+        </button>
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" aria-label="Toggle Menu"
+                class="lg:hidden w-10 h-10 border border-white/15 flex flex-col items-center justify-center gap-1.5 text-offwhite">
+          <span class="w-5 h-[1.5px] bg-offwhite transition-transform" id="bar-1"></span>
+          <span class="w-5 h-[1.5px] bg-offwhite transition-opacity" id="bar-2"></span>
+          <span class="w-5 h-[1.5px] bg-offwhite transition-transform" id="bar-3"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-graphite border-b border-white/10 px-6 py-8">
+      <nav class="flex flex-col gap-5 font-display text-3xl uppercase tracking-tight">
+        <a href="#vibe" class="mobile-link hover:text-ember transition-colors">01 / The Chill Vibe</a>
+        <a href="#disciplines" class="mobile-link hover:text-ember transition-colors">02 / Disciplines</a>
+        <a href="#youth-fit" class="mobile-link hover:text-ember transition-colors">03 / 15+ Youth &amp; Fit</a>
+        <a href="#schedule" class="mobile-link hover:text-ember transition-colors">04 / Weekly Schedule</a>
+        <a href="#community" class="mobile-link hover:text-ember transition-colors">05 / Location &amp; Social</a>
+      </nav>
+      <div class="mt-8 pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+        <a href="https://www.instagram.com/phoenixgymrohini/" target="_blank" rel="noopener noreferrer"
+           class="font-mono text-xs uppercase tracking-eyebrow text-volt">
+          Instagram: @phoenixgymrohini ↗
+        </a>
+        <span class="font-mono text-xs text-ash">Sector 22, Rohini, Delhi</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       2. FULL-VIEWPORT HERO + TELEMETRY FOOTER STRIP
+  ========================================================== -->
+  <section id="top" class="relative min-h-screen flex flex-col justify-between pt-28 pb-0 border-b border-white/10 overflow-hidden">
+    <!-- Background Architectural Image with Vignette -->
+    <div class="absolute inset-0 z-0">
+      <img
+        src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=2000&q=80"
+        alt="Phoenix Gym Sector 22 Rohini strength training floor"
+        class="w-full h-full object-cover object-center opacity-35 scale-105"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/75 to-obsidian/60"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/60 to-transparent"></div>
+    </div>
+
+    <!-- Hero Main Content -->
+    <div class="relative z-10 max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-12 my-auto py-12 lg:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+        <div class="lg:col-span-8">
+          <div class="inline-flex items-center gap-2.5 px-3 py-1.5 bg-graphite/90 border border-white/15 mb-6">
+            <span class="w-2 h-2 rounded-full bg-volt animate-pulse"></span>
+            <span class="font-mono text-[11px] uppercase tracking-eyebrow text-offwhite">
+              SECTOR 22, ROHINI, DELHI · EST. COMMUNITY FITNESS
+            </span>
+          </div>
+
+          <h1 class="font-display text-[clamp(3.6rem,9.2vw,8.8rem)] uppercase leading-brutal tracking-tight text-offwhite">
+            RISE STRONGER.<br />
+            <span class="text-ember">ZERO EGO.</span><br />
+            PURE ENERGY.
+          </h1>
+        </div>
+
+        <div class="lg:col-span-4 lg:pb-3 flex flex-col justify-end">
+          <p class="text-ash text-base sm:text-lg leading-relaxed mb-8 border-l-2 border-ember pl-4">
+            A chill, cooperative neighborhood fitness club in Sector 22, Rohini. Whether you’re 15 starting your first routine, lifting heavy, or sweating it out in high-energy Zumba &amp; Dance classes—you belong here.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4">
+            <button onclick="openTrialModal('Book Free Session')"
+                    class="bg-ember hover:bg-volt text-obsidian font-mono font-semibold text-xs uppercase tracking-eyebrow px-7 py-4 transition-all duration-300 cursor-target">
+              Start Your Shift →
+            </button>
+            <a href="#disciplines"
+               class="border border-white/20 hover:border-offwhite text-offwhite font-mono text-xs uppercase tracking-eyebrow px-6 py-4 transition-colors cursor-target">
+              Explore Classes
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Telemetry Strip -->
+    <div class="relative z-10 border-t border-white/10 bg-obsidian/90 backdrop-blur-md">
+      <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-white/10">
+        <div class="py-4 lg:pr-6 flex flex-col">
+          <span class="font-mono text-[10px] uppercase tracking-eyebrow text-ash">01 / LOCATION</span>
+          <span class="font-sans font-semibold text-sm text-offwhite mt-1">Sector 22, Rohini, New Delhi</span>
+        </div>
+        <div class="py-4 lg:px-6 flex flex-col">
+          <span class="font-mono text-[10px] uppercase tracking-eyebrow text-ash">02 / DISCIPLINES</span>
+          <span class="font-sans font-semibold text-sm text-offwhite mt-1">Personal Training · Gym · Zumba · Dance</span>
+        </div>
+        <div class="py-4 lg:px-6 flex flex-col">
+          <span class="font-mono text-[10px] uppercase tracking-eyebrow text-ash">03 / ATMOSPHERE</span>
+          <span class="font-sans font-semibold text-sm text-volt mt-1">Chill Vibe &amp; Cooperative Trainers</span>
+        </div>
+        <div class="py-4 lg:pl-6 flex flex-col">
+          <span class="font-mono text-[10px] uppercase tracking-eyebrow text-ash">04 / OPEN TO</span>
+          <span class="font-sans font-semibold text-sm text-offwhite mt-1">Ages 15+ &amp; Lifestyle Beginners</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3. INFINITE KINETIC TICKER
+  ========================================================== -->
+  <div class="marquee-wrapper bg-ember text-obsidian border-b border-white/10 py-3.5 overflow-hidden select-none">
+    <div class="marquee-track font-display text-2xl sm:text-3xl uppercase tracking-tight">
+      <div class="flex items-center gap-8 pr-8">
+        <span>PHOENIX GYM ROHINI</span>
+        <span>✦</span>
+        <span>PERSONAL TRAINING</span>
+        <span>✦</span>
+        <span>ZUMBA &amp; DANCE FITNESS</span>
+        <span>✦</span>
+        <span>COOPERATIVE STAFF</span>
+        <span>✦</span>
+        <span>AGES 15+ WELCOME</span>
+        <span>✦</span>
+        <span>HEALTHY LIFESTYLE CHANGE</span>
+        <span>✦</span>
+      </div>
+      <div class="flex items-center gap-8 pr-8" aria-hidden="true">
+        <span>PHOENIX GYM ROHINI</span>
+        <span>✦</span>
+        <span>PERSONAL TRAINING</span>
+        <span>✦</span>
+        <span>ZUMBA &amp; DANCE FITNESS</span>
+        <span>✦</span>
+        <span>COOPERATIVE STAFF</span>
+        <span>✦</span>
+        <span>AGES 15+ WELCOME</span>
+        <span>✦</span>
+        <span>HEALTHY LIFESTYLE CHANGE</span>
+        <span>✦</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       4. EDITORIAL PHILOSOPHY & "THE CHILL VIBE" (12-COL SPLIT)
+  ========================================================== -->
+  <section id="vibe" class="py-24 lg:py-32 border-b border-white/10">
+    <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <!-- Left Column: Asymmetric Framed Photo -->
+        <div class="lg:col-span-6 reveal">
+          <div class="relative group overflow-hidden border border-white/15 bg-graphite">
+            <div class="aspect-[4/5] overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=1200&q=80"
+                alt="Cooperative personal trainer coaching at Phoenix Gym"
+                class="w-full h-full object-cover editorial-img"
+              />
+            </div>
+            <div class="p-6 bg-graphite border-t border-white/10 flex items-center justify-between gap-4">
+              <div>
+                <span class="font-mono text-[11px] uppercase tracking-eyebrow text-ember block">THE PHOENIX CULTURE</span>
+                <p class="text-sm text-offwhite font-medium mt-1">Guidance without intimidation. Progress at your own pace.</p>
+              </div>
+              <span class="font-display text-3xl text-volt shrink-0">100%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Editorial Copy & Pillars -->
+        <div class="lg:col-span-6 reveal">
+          <span class="font-mono text-xs uppercase tracking-eyebrow text-ember block mb-4">
+            [ 01 — WHY PHOENIX GYM ]
+          </span>
+          <h2 class="font-display text-[clamp(2.5rem,5vw,4.5rem)] uppercase leading-brutal tracking-tight text-offwhite mb-6">
+            FITNESS BUILT FOR REAL LIFE, NOT INTIMIDATION.
+          </h2>
+          <p class="text-ash text-base sm:text-lg leading-relaxed mb-8">
+            Most gyms feel loud, crowded, and intimidating—especially when you’re just starting out or trying to build a healthier daily habit. At <strong class="text-offwhite font-semibold">Phoenix Gym in Sector 22, Rohini</strong>, we keep the atmosphere relaxed, friendly, and welcoming. Our cooperative trainers actually pay attention to your form, help you set up machines, and celebrate every milestone with you.
+          </p>
+
+          <div class="divide-y divide-white/10 border-t border-b border-white/10">
+            <div class="py-5 flex items-start gap-5">
+              <span class="font-mono text-xs text-volt pt-1">01</span>
+              <div>
+                <h3 class="font-syne font-bold text-lg text-offwhite">Cooperative &amp; Approachable Coaches</h3>
+                <p class="text-sm text-ash mt-1">Never feel lost on the gym floor. Ask questions anytime—our staff guides you step by step.</p>
+              </div>
+            </div>
+            <div class="py-5 flex items-start gap-5">
+              <span class="font-mono text-xs text-volt pt-1">02</span>
+              <div>
+                <h3 class="font-syne font-bold text-lg text-offwhite">Sustainable Lifestyle Shift</h3>
+                <p class="text-sm text-ash mt-1">No crash diets or burnout routines. Build stamina, mobility, and confidence that sticks.</p>
+              </div>
+            </div>
+            <div class="py-5 flex items-start gap-5">
+              <span class="font-mono text-xs text-volt pt-1">03</span>
+              <div>
+                <h3 class="font-syne font-bold text-lg text-offwhite">Strength + Rhythm Under One Roof</h3>
+                <p class="text-sm text-ash mt-1">Mix classic weight &amp; cardio training with high-vibe Zumba and Dance sessions.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       5. DISCIPLINES BENTO GRID (4 CORE OFFERINGS)
+  ========================================================== -->
+  <section id="disciplines" class="py-24 lg:py-32 border-b border-white/10 bg-graphite/40">
+    <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-eyebrow text-volt block mb-3">
+            [ 02 — WHAT WE OFFER ]
+          </span>
+          <h2 class="font-display text-[clamp(2.6rem,5.5vw,5rem)] uppercase leading-brutal tracking-tight text-offwhite">
+            FOUR WAYS TO MOVE.
+          </h2>
+        </div>
+        <p class="text-ash max-w-md text-sm sm:text-base">
+          Combine structured floor workouts with energetic group classes to keep your routine fresh every single week.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+        <!-- Card 1: Personal Training -->
+        <article class="md:col-span-7 group relative bg-graphite border border-white/10 overflow-hidden flex flex-col justify-between min-h-[420px] reveal cursor-target"
+                 onclick="openTrialModal('Personal Training Consultation')">
+          <img
+            src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=1400&q=80"
+            alt="1-on-1 Personal Training at Phoenix Gym"
+            class="absolute inset-0 w-full h-full object-cover opacity-45 editorial-img"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/65 to-transparent"></div>
+
+          <div class="relative z-10 p-7 sm:p-9 flex items-center justify-between">
+            <span class="font-mono text-xs uppercase tracking-eyebrow px-3 py-1 bg-ember text-obsidian font-semibold">
+              1-ON-1 COACHING
+            </span>
+            <span class="font-mono text-xs text-offwhite/80">01 / 04</span>
+          </div>
+
+          <div class="relative z-10 p-7 sm:p-9 mt-auto">
+            <h3 class="font-display text-3xl sm:text-5xl uppercase tracking-tight text-offwhite mb-3">
+              PERSONAL TRAINING
+            </h3>
+            <p class="text-ash text-sm sm:text-base max-w-xl mb-5">
+              Custom workout roadmaps, posture &amp; form correction, and steady accountability tailored to your body type, fitness level, and daily schedule.
+            </p>
+            <span class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-eyebrow text-volt group-hover:translate-x-1 transition-transform">
+              Book Assessment <span>→</span>
+            </span>
+          </div>
+        </article>
+
+        <!-- Card 2: Modern Equipment Floor -->
+        <article class="md:col-span-5 group relative bg-graphite border border-white/10 overflow-hidden flex flex-col justify-between min-h-[420px] reveal cursor-target"
+                 onclick="openTrialModal('Gym Floor Day Pass')">
+          <img
+            src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&w=1100&q=80"
+            alt="Strength and cardio equipment at Phoenix Gym Rohini"
+            class="absolute inset-0 w-full h-full object-cover opacity-45 editorial-img"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/70 to-transparent"></div>
+
+          <div class="relative z-10 p-7 sm:p-9 flex items-center justify-between">
+            <span class="font-mono text-xs uppercase tracking-eyebrow px-3 py-1 bg-white/10 backdrop-blur-sm text-offwhite border border-white/15">
+              STRENGTH &amp; CARDIO
+            </span>
+            <span class="font-mono text-xs text-offwhite/80">02 / 04</span>
+          </div>
+
+          <div class="relative z-10 p-7 sm:p-9 mt-auto">
+            <h3 class="font-display text-3xl sm:text-4xl uppercase tracking-tight text-offwhite mb-3">
+              FULL EQUIPMENT FLOOR
+            </h3>
+            <p class="text-ash text-sm sm:text-base mb-5">
+              Well-maintained free weights, resistance machines, cable stations, and cardio gear—kept clean, organized, and uncrowded.
+            </p>
+            <span class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-eyebrow text-ember group-hover:translate-x-1 transition-transform">
+              Try Floor Access <span>→</span>
+            </span>
+          </div>
+        </article>
+
+        <!-- Card 3: Zumba Classes -->
+        <article class="md:col-span-5 group relative bg-graphite border border-white/10 overflow-hidden flex flex-col justify-between min-h-[400px] reveal cursor-target"
+                 onclick="openTrialModal('Zumba Trial Class')">
+          <img
+            src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1100&q=80"
+            alt="High energy Zumba fitness class"
+            class="absolute inset-0 w-full h-full object-cover opacity-45 editorial-img"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/70 to-transparent"></div>
+
+          <div class="relative z-10 p-7 sm:p-9 flex items-center justify-between">
+            <span class="font-mono text-xs uppercase tracking-eyebrow px-3 py-1 bg-volt text-obsidian font-semibold">
+              CARDIO PARTY
+            </span>
+            <span class="font-mono text-xs text-offwhite/80">03 / 04</span>
+          </div>
+
+          <div class="relative z-10 p-7 sm:p-9 mt-auto">
+            <h3 class="font-display text-3xl sm:text-4xl uppercase tracking-tight text-offwhite mb-3">
+              ZUMBA SESSIONS
+            </h3>
+            <p class="text-ash text-sm sm:text-base mb-5">
+              High-energy music, zero judgment, and serious calorie burn. Forget you’re even working out while boosting endurance and mood.
+            </p>
+            <span class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-eyebrow text-volt group-hover:translate-x-1 transition-transform">
+              Join Next Batch <span>→</span>
+            </span>
+          </div>
+        </article>
+
+        <!-- Card 4: Dance Fitness Classes -->
+        <article class="md:col-span-7 group relative bg-graphite border border-white/10 overflow-hidden flex flex-col justify-between min-h-[400px] reveal cursor-target"
+                 onclick="openTrialModal('Dance Fitness Class')">
+          <img
+            src="https://images.unsplash.com/photo-1508700929628-666bc8bd84ea?auto=format&fit=crop&w=1400&q=80"
+            alt="Choreographed Dance Fitness Classes at Phoenix Gym"
+            class="absolute inset-0 w-full h-full object-cover opacity-45 editorial-img"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/65 to-transparent"></div>
+
+          <div class="relative z-10 p-7 sm:p-9 flex items-center justify-between">
+            <span class="font-mono text-xs uppercase tracking-eyebrow px-3 py-1 bg-white/10 backdrop-blur-sm text-offwhite border border-white/15">
+              MOVEMENT &amp; GROOVE
+            </span>
+            <span class="font-mono text-xs text-offwhite/80">04 / 04</span>
+          </div>
+
+          <div class="relative z-10 p-7 sm:p-9 mt-auto">
+            <h3 class="font-display text-3xl sm:text-5xl uppercase tracking-tight text-offwhite mb-3">
+              DANCE CLASSES
+            </h3>
+            <p class="text-ash text-sm sm:text-base max-w-xl mb-5">
+              Learn expressive choreography, improve coordination and flexibility, and unwind after school or work with an upbeat Rohini crew.
+            </p>
+            <span class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-eyebrow text-ember group-hover:translate-x-1 transition-transform">
+              Reserve Spot <span>→</span>
+            </span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       6. DEDICATED SECTION: AGES 15+ YOUTH & HEALTHY LIFESTYLE TRACK
+  ========================================================== -->
+  <section id="youth-fit" class="py-24 lg:py-32 border-b border-white/10 relative overflow-hidden">
+    <div class="pointer-events-none select-none absolute -right-10 top-10 font-display text-[14rem] leading-none text-stroke opacity-35 hidden xl:block" aria-hidden="true">
+      15+ FIT
+    </div>
+
+    <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 reveal">
+          <div class="inline-flex items-center gap-2 px-3 py-1 bg-volt/10 border border-volt/30 text-volt font-mono text-xs uppercase tracking-eyebrow mb-5">
+            <span>START EARLY · BUILD FOR LIFE</span>
+          </div>
+
+          <h2 class="font-display text-[clamp(2.6rem,5.2vw,4.8rem)] uppercase leading-brutal tracking-tight text-offwhite mb-6">
+            15 &amp; READY TO GET FIT? <span class="text-volt">WE’VE GOT YOUR BACK.</span>
+          </h2>
+
+          <p class="text-ash text-base sm:text-lg leading-relaxed mb-8 max-w-2xl">
+            Starting fitness around age 15 is one of the smartest investments you can make—for your posture, sports stamina, focus, and self-confidence. You don’t need heavy ego-lifting; you need safe fundamentals, mobility, and a supportive environment.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-9">
+            <div class="p-5 bg-graphite border border-white/10">
+              <span class="font-mono text-xs text-ember block mb-2">STEP 01</span>
+              <h3 class="font-syne font-bold text-base text-offwhite mb-1.5">Safe Form First</h3>
+              <p class="text-xs text-ash leading-relaxed">Supervised bodyweight, mobility, and controlled resistance training tailored for growing athletes.</p>
+            </div>
+            <div class="p-5 bg-graphite border border-white/10">
+              <span class="font-mono text-xs text-volt block mb-2">STEP 02</span>
+              <h3 class="font-syne font-bold text-base text-offwhite mb-1.5">Active Energy</h3>
+              <p class="text-xs text-ash leading-relaxed">Balance study stress with fun Dance &amp; Zumba sessions that boost stamina and mood naturally.</p>
+            </div>
+            <div class="p-5 bg-graphite border border-white/10">
+              <span class="font-mono text-xs text-ember block mb-2">STEP 03</span>
+              <h3 class="font-syne font-bold text-base text-offwhite mb-1.5">Zero Judgment</h3>
+              <p class="text-xs text-ash leading-relaxed">Whether it’s your very first day in a gym or you’re leveling up, our staff treats you like family.</p>
+            </div>
+          </div>
+
+          <button onclick="openTrialModal('15+ Youth & Beginner Orientation')"
+                  class="bg-volt hover:bg-ember text-obsidian font-mono font-semibold text-xs uppercase tracking-eyebrow px-7 py-4 transition-colors duration-300 cursor-target">
+            Book Free 15+ Beginner Orientation →
+          </button>
+        </div>
+
+        <div class="lg:col-span-5 reveal">
+          <div class="bg-graphite border border-white/15 p-3">
+            <div class="aspect-[4/4] overflow-hidden relative group">
+              <img
+                src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1100&q=80"
+                alt="Young fitness enthusiasts building healthy habits at Phoenix Gym"
+                class="w-full h-full object-cover editorial-img"
+              />
+              <div class="absolute bottom-4 left-4 right-4 bg-obsidian/90 backdrop-blur-md border border-white/15 p-4 flex items-center justify-between">
+                <div>
+                  <span class="font-mono text-[10px] uppercase tracking-eyebrow text-volt block">STUDENT &amp; YOUTH FRIENDLY</span>
+                  <span class="font-sans text-sm font-semibold text-offwhite">Flexible Morning &amp; Evening Slots</span>
+                </div>
+                <span class="font-display text-2xl text-ember">15+</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       7. INTERACTIVE WEEKLY SCHEDULE & BATCH FINDER
+  ========================================================== -->
+  <section id="schedule" class="py-24 lg:py-32 border-b border-white/10 bg-graphite/30">
+    <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-eyebrow text-ember block mb-3">
+            [ 03 — RHYTHM OF THE WEEK ]
+          </span>
+          <h2 class="font-display text-[clamp(2.5rem,5vw,4.5rem)] uppercase leading-brutal tracking-tight text-offwhite">
+            WEEKLY TIMETABLE.
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter schedule by class type">
+          <button class="schedule-tab active px-4 py-2.5 font-mono text-xs uppercase tracking-eyebrow bg-ember text-obsidian font-semibold transition-colors cursor-target"
+                  data-filter="all">
+            All Sessions
+          </button>
+          <button class="schedule-tab px-4 py-2.5 font-mono text-xs uppercase tracking-eyebrow bg-graphite text-ash border border-white/10 hover:text-offwhite transition-colors cursor-target"
+                  data-filter="zumba">
+            Zumba
+          </button>
+          <button class="schedule-tab px-4 py-2.5 font-mono text-xs uppercase tracking-eyebrow bg-graphite text-ash border border-white/10 hover:text-offwhite transition-colors cursor-target"
+                  data-filter="dance">
+            Dance
+          </button>
+          <button class="schedule-tab px-4 py-2.5 font-mono text-xs uppercase tracking-eyebrow bg-graphite text-ash border border-white/10 hover:text-offwhite transition-colors cursor-target"
+                  data-filter="pt">
+            PT &amp; 15+ Floor
+          </button>
+        </div>
+      </div>
+
+      <div class="border-t border-white/10 divide-y divide-white/10 reveal" id="schedule-list">
+        <div class="schedule-row py-6 px-4 hover:bg-white/[0.02] transition-colors grid grid-cols-1 md:grid-cols-12 gap-4 items-center" data-category="pt">
+          <div class="md:col-span-3 font-mono text-xs uppercase tracking-eyebrow text-volt">
+            MON – SAT · 06:00 AM – 11:00 AM
+          </div>
+          <div class="md:col-span-4 font-syne font-bold text-xl text-offwhite">
+            Morning Strength &amp; Personal Training
+          </div>
+          <div class="md:col-span-3 text-sm text-ash">
+            Guided Floor Access · Form Check &amp; Cardio
+          </div>
+          <div class="md:col-span-2 md:text-right">
+            <button onclick="openTrialModal('Morning Floor / PT Session')" class="font-mono text-xs uppercase tracking-eyebrow text-offwhite hover:text-ember underline underline-offset-4 cursor-target">
+              Reserve →
+            </button>
+          </div>
+        </div>
+
+        <div class="schedule-row py-6 px-4 hover:bg-white/[0.02] transition-colors grid grid-cols-1 md:grid-cols-12 gap-4 items-center" data-category="zumba">
+          <div class="md:col-span-3 font-mono text-xs uppercase tracking-eyebrow text-ember">
+            MON / WED / FRI · 08:00 AM &amp; 06:30 PM
+          </div>
+          <div class="md:col-span-4 font-syne font-bold text-xl text-offwhite">
+            High-Energy Zumba Burn
+          </div>
+          <div class="md:col-span-3 text-sm text-ash">
+            All Levels · Bollywood &amp; Latin Beats
+          </div>
+          <div class="md:col-span-2 md:text-right">
+            <button onclick="openTrialModal('Zumba Group Batch')" class="font-mono text-xs uppercase tracking-eyebrow text-offwhite hover:text-volt underline underline-offset-4 cursor-target">
+              Reserve →
+            </button>
+          </div>
+        </div>
+
+        <div class="schedule-row py-6 px-4 hover:bg-white/[0.02] transition-colors grid grid-cols-1 md:grid-cols-12 gap-4 items-center" data-category="pt">
+          <div class="md:col-span-3 font-mono text-xs uppercase tracking-eyebrow text-volt">
+            MON – SAT · 04:30 PM – 06:30 PM
+          </div>
+          <div class="md:col-span-4 font-syne font-bold text-xl text-offwhite">
+            15+ Youth &amp; Beginner Foundations
+          </div>
+          <div class="md:col-span-3 text-sm text-ash">
+            Cooperative Coach Supervision · Mobility &amp; Fitness
+          </div>
+          <div class="md:col-span-2 md:text-right">
+            <button onclick="openTrialModal('15+ Afternoon Batch')" class="font-mono text-xs uppercase tracking-eyebrow text-offwhite hover:text-ember underline underline-offset-4 cursor-target">
+              Reserve →
+            </button>
+          </div>
+        </div>
+
+        <div class="schedule-row py-6 px-4 hover:bg-white/[0.02] transition-colors grid grid-cols-1 md:grid-cols-12 gap-4 items-center" data-category="dance">
+          <div class="md:col-span-3 font-mono text-xs uppercase tracking-eyebrow text-ember">
+            TUE / THU / SAT · 07:00 PM – 08:00 PM
+          </div>
+          <div class="md:col-span-4 font-syne font-bold text-xl text-offwhite">
+            Freestyle &amp; Choreography Dance Fitness
+          </div>
+          <div class="md:col-span-3 text-sm text-ash">
+            Ages 15+ &amp; Adults · Rhythm, Stamina &amp; Fun
+          </div>
+          <div class="md:col-span-2 md:text-right">
+            <button onclick="openTrialModal('Evening Dance Fitness')" class="font-mono text-xs uppercase tracking-eyebrow text-offwhite hover:text-volt underline underline-offset-4 cursor-target">
+              Reserve →
+            </button>
+          </div>
+        </div>
+
+        <div class="schedule-row py-6 px-4 hover:bg-white/[0.02] transition-colors grid grid-cols-1 md:grid-cols-12 gap-4 items-center" data-category="pt">
+          <div class="md:col-span-3 font-mono text-xs uppercase tracking-eyebrow text-volt">
+            MON – SAT · 05:00 PM – 10:00 PM
+          </div>
+          <div class="md:col-span-4 font-syne font-bold text-xl text-offwhite">
+            Evening Open Gym &amp; 1-on-1 PT
+          </div>
+          <div class="md:col-span-3 text-sm text-ash">
+            Full Strength &amp; Cardio Equipment Access
+          </div>
+          <div class="md:col-span-2 md:text-right">
+            <button onclick="openTrialModal('Evening Open Gym')" class="font-mono text-xs uppercase tracking-eyebrow text-offwhite hover:text-ember underline underline-offset-4 cursor-target">
+              Reserve →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       8. INSTAGRAM SHOWCASE (@phoenixgymrohini) & LOCATION FINDER
+  ========================================================== -->
+  <section id="community" class="py-24 lg:py-32 border-b border-white/10">
+    <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-eyebrow text-volt block mb-3">
+            [ 04 — INSIDE THE CLUB ]
+          </span>
+          <h2 class="font-display text-[clamp(2.5rem,5vw,4.5rem)] uppercase leading-brutal tracking-tight text-offwhite">
+            @PHOENIXGYMROHINI
+          </h2>
+        </div>
+        <a href="https://www.instagram.com/phoenixgymrohini/" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-3 bg-graphite hover:bg-offwhite hover:text-obsidian border border-white/15 px-6 py-3.5 font-mono text-xs uppercase tracking-eyebrow transition-colors cursor-target">
+          <span>Follow on Instagram</span>
+          <span>↗</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-16 reveal">
+        <a href="https://www.instagram.com/phoenixgymrohini/" target="_blank" rel="noopener noreferrer"
+           class="group relative aspect-square bg-graphite border border-white/10 overflow-hidden cursor-target">
+          <img src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?auto=format&fit=crop&w=800&q=80"
+               alt="Phoenix Gym training floor session" class="w-full h-full object-cover editorial-img" />
+          <div class="absolute inset-0 bg-obsidian/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+            <span class="font-mono text-[11px] uppercase tracking-eyebrow text-volt">Strength &amp; Conditioning ↗</span>
+          </div>
+        </a>
+
+        <a href="https://www.instagram.com/phoenixgymrohini/" target="_blank" rel="noopener noreferrer"
+           class="group relative aspect-square bg-graphite border border-white/10 overflow-hidden cursor-target">
+          <img src="https://images.unsplash.com/photo-1524594152303-9fd13543fe6e?auto=format&fit=crop&w=800&q=80"
+               alt="Zumba group energy at Phoenix Gym Rohini" class="w-full h-full object-cover editorial-img" />
+          <div class="absolute inset-0 bg-obsidian/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+            <span class="font-mono text-[11px] uppercase tracking-eyebrow text-ember">Zumba &amp; Dance Vibes ↗</span>
+          </div>
+        </a>
+
+        <a href="https://www.instagram.com/phoenixgymrohini/" target="_blank" rel="noopener noreferrer"
+           class="group relative aspect-square bg-graphite border border-white/10 overflow-hidden cursor-target">
+          <img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=800&q=80"
+               alt="Cooperative trainer spotting workout" class="w-full h-full object-cover editorial-img" />
+          <div class="absolute inset-0 bg-obsidian/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+            <span class="font-mono text-[11px] uppercase tracking-eyebrow text-volt">Cooperative Coaching ↗</span>
+          </div>
+        </a>
+
+        <a href="https://www.instagram.com/phoenixgymrohini/" target="_blank" rel="noopener noreferrer"
+           class="group relative aspect-square bg-graphite border border-white/10 overflow-hidden cursor-target">
+          <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?auto=format&fit=crop&w=800&q=80"
+               alt="Phoenix Gym weights and cardio studio" class="w-full h-full object-cover editorial-img" />
+          <div class="absolute inset-0 bg-obsidian/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+            <span class="font-mono text-[11px] uppercase tracking-eyebrow text-ember">Sector 22 Rohini Floor ↗</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 bg-graphite border border-white/10 reveal">
+        <div class="lg:col-span-5 p-8 sm:p-10 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/10">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-eyebrow text-ember block mb-3">FIND US IN ROHINI</span>
+            <h3 class="font-display text-3xl sm:text-4xl uppercase tracking-tight text-offwhite mb-4">
+              PHOENIX GYM — SECTOR 22
+            </h3>
+            <p class="text-ash text-sm sm:text-base leading-relaxed mb-6">
+              Conveniently located in Sector 22, Rohini, New Delhi. Drop in for a quick tour, meet our trainers, or try a complimentary workout or Zumba class.
+            </p>
+
+            <div class="space-y-3 font-mono text-xs text-offwhite/90 border-t border-white/10 pt-5">
+              <div class="flex justify-between gap-4">
+                <span class="text-ash">ADDRESS</span>
+                <span class="text-right">Sector 22, Rohini, Delhi 110086</span>
+              </div>
+              <div class="flex justify-between gap-4">
+                <span class="text-ash">HOURS</span>
+                <span class="text-right">Mon – Sat: 6:00 AM – 10:00 PM</span>
+              </div>
+              <div class="flex justify-between gap-4">
+                <span class="text-ash">INSTAGRAM</span>
+                <a href="https://www.instagram.com/phoenixgymrohini/" target="_blank" rel="noopener noreferrer" class="text-volt hover:underline">@phoenixgymrohini</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="https://www.google.com/maps/place/PHOENIX+GYM/@28.7226241,77.063821,17z/data=!3m1!4b1!4m6!3m5!1s0x390d068cc86270ad:0x9ce318c5bdb7678e!8m2!3d28.7226241!4d77.063821!16s%2Fg%2F11dxcjlpb4"
+               target="_blank" rel="noopener noreferrer"
+               class="bg-ember hover:bg-volt text-obsidian font-mono font-semibold text-xs uppercase tracking-eyebrow px-5 py-3.5 transition-colors cursor-target">
+              Open in Google Maps ↗
+            </a>
+            <button onclick="openTrialModal('Club Tour & Free Pass')"
+                    class="border border-white/20 hover:border-offwhite text-offwhite font-mono text-xs uppercase tracking-eyebrow px-5 py-3.5 transition-colors cursor-target">
+              Claim Free Pass
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 min-h-[340px] relative bg-obsidian">
+          <iframe
+            title="Phoenix Gym Sector 22 Rohini Location Map"
+            src="https://www.google.com/maps?q=28.7226241,77.063821&z=16&output=embed"
+            class="w-full h-full min-h-[340px] border-0 grayscale invert contrast-125 opacity-85"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       9. OVERSIZED TYPOGRAPHIC FOOTER
+  ========================================================== -->
+  <footer class="bg-obsidian pt-20 pb-12 overflow-hidden">
+    <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8 pb-16 border-b border-white/10">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-eyebrow text-ember block mb-2">READY WHEN YOU ARE</span>
+          <h2 class="font-display text-4xl sm:text-6xl uppercase tracking-tight text-offwhite">
+            YOUR HEALTHIER LIFESTYLE STARTS TODAY.
+          </h2>
+        </div>
+        <button onclick="openTrialModal('Footer Free Trial')"
+                class="self-start lg:self-auto bg-volt hover:bg-ember text-obsidian font-mono font-semibold text-xs uppercase tracking-eyebrow px-8 py-4 transition-colors cursor-target">
+          Book Free Trial Session →
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 py-14 border-b border-white/10 text-sm">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-eyebrow text-ash block mb-4">PHOENIX GYM</span>
+          <p class="text-ash leading-relaxed">
+            Cooperative coaching, modern strength equipment, Zumba, and Dance classes in a chill, zero-ego atmosphere.
+          </p>
+        </div>
+        <div>
+          <span class="font-mono text-xs uppercase tracking-eyebrow text-ash block mb-4">PROGRAMS</span>
+          <ul class="space-y-2.5 text-offwhite/85">
+            <li><a href="#disciplines" class="hover:text-ember transition-colors">Personal Training</a></li>
+            <li><a href="#disciplines" class="hover:text-ember transition-colors">Strength &amp; Cardio Floor</a></li>
+            <li><a href="#disciplines" class="hover:text-ember transition-colors">Zumba Fitness Classes</a></li>
+            <li><a href="#disciplines" class="hover:text-ember transition-colors">Dance Classes</a></li>
+            <li><a href="#youth-fit" class="hover:text-volt transition-colors">15+ Youth &amp; Beginner Fit</a></li>
+          </ul>
+        </div>
+        <div>
+          <span class="font-mono text-xs uppercase tracking-eyebrow text-ash block mb-4">LOCATION</span>
+          <p class="text-offwhite/85 leading-relaxed">
+            Sector 22, Rohini<br />
+            New Delhi, Delhi 110086<br />
+            India
+          </p>
+          <a href="https://www.google.com/maps/place/PHOENIX+GYM/@28.7226241,77.063821,17z/data=!3m1!4b1!4m6!3m5!1s0x390d068cc86270ad:0x9ce318c5bdb7678e!8m2!3d28.7226241!4d77.063821!16s%2Fg%2F11dxcjlpb4"
+             target="_blank" rel="noopener noreferrer"
+             class="inline-block mt-3 font-mono text-xs uppercase tracking-eyebrow text-ember hover:underline">
+            Get Directions ↗
+          </a>
+        </div>
+        <div>
+          <span class="font-mono text-xs uppercase tracking-eyebrow text-ash block mb-4">CONNECT</span>
+          <ul class="space-y-2.5 text-offwhite/85">
+            <li>
+              <a href="https://www.instagram.com/phoenixgymrohini/" target="_blank" rel="noopener noreferrer" class="hover:text-volt transition-colors">
+                Instagram (@phoenixgymrohini) ↗
+              </a>
+            </li>
+            <li>
+              <button onclick="openTrialModal('Callback Request')" class="hover:text-ember transition-colors text-left">
+                Request a Callback
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-10 pb-6 select-none overflow-hidden">
+        <div class="font-display text-[clamp(3.8rem,15vw,14.5rem)] uppercase leading-[0.85] tracking-tight text-offwhite/95 text-center">
+          PHOENIX GYM
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-white/10 font-mono text-[11px] uppercase tracking-eyebrow text-ash">
+        <span>© <span id="year"></span> PHOENIX GYM ROHINI. ALL RIGHTS RESERVED.</span>
+        <span>SECTOR 22 · ROHINI · DELHI</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       10. INTERACTIVE FREE TRIAL & CLASS BOOKING MODAL
+  ========================================================== -->
+  <div id="trial-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-obsidian/85 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="relative w-full max-w-lg bg-graphite border border-white/15 p-7 sm:p-9 shadow-2xl">
+      <button onclick="closeTrialModal()" aria-label="Close modal"
+              class="absolute top-5 right-5 w-9 h-9 border border-white/15 flex items-center justify-center font-mono text-sm text-ash hover:text-offwhite hover:border-offwhite">
+        ✕
+      </button>
+
+      <span class="font-mono text-[11px] uppercase tracking-eyebrow text-volt block mb-2">
+        SECTOR 22, ROHINI · ZERO PRESSURE
+      </span>
+      <h3 id="modal-title" class="font-display text-3xl sm:text-4xl uppercase tracking-tight text-offwhite mb-2">
+        CLAIM YOUR FREE SESSION
+      </h3>
+      <p class="text-ash text-sm mb-6">
+        Come experience the vibe, meet our cooperative coaches, and try a workout, Zumba, or Dance class on the house.
+      </p>
+
+      <form id="trial-form" class="space-y-4">
+        <div>
+          <label for="lead-name" class="block font-mono text-[11px] uppercase tracking-eyebrow text-ash mb-1.5">Your Name</label>
+          <input id="lead-name" type="text" required placeholder="e.g. Aarav Sharma"
+                 class="w-full bg-obsidian border border-white/15 px-4 py-3 text-sm text-offwhite focus:outline-none focus:border-ember" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="lead-phone" class="block font-mono text-[11px] uppercase tracking-eyebrow text-ash mb-1.5">Phone / WhatsApp</label>
+            <input id="lead-phone" type="tel" required placeholder="+91 98XXX XXXXX"
+                   class="w-full bg-obsidian border border-white/15 px-4 py-3 text-sm text-offwhite focus:outline-none focus:border-ember" />
+          </div>
+          <div>
+            <label for="lead-age" class="block font-mono text-[11px] uppercase tracking-eyebrow text-ash mb-1.5">Age Group</label>
+            <select id="lead-age" class="w-full bg-obsidian border border-white/15 px-4 py-3 text-sm text-offwhite focus:outline-none focus:border-ember">
+              <option value="15-18">15 – 18 (Youth Fit)</option>
+              <option value="19-29" selected>19 – 29</option>
+              <option value="30-45">30 – 45</option>
+              <option value="45+">45+</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="lead-interest" class="block font-mono text-[11px] uppercase tracking-eyebrow text-ash mb-1.5">What Do You Want To Try?</label>
+          <select id="lead-interest" class="w-full bg-obsidian border border-white/15 px-4 py-3 text-sm text-offwhite focus:outline-none focus:border-ember">
+            <option value="Free Day Pass">Free Gym Floor Day Pass</option>
+            <option value="Personal Training Consultation">Personal Training Consultation</option>
+            <option value="Zumba Trial Class">Zumba Trial Class</option>
+            <option value="Dance Fitness Class">Dance Fitness Class</option>
+            <option value="15+ Youth & Beginner Orientation">15+ Youth &amp; Beginner Orientation</option>
+          </select>
+        </div>
+
+        <button type="submit"
+                class="w-full bg-ember hover:bg-volt text-obsidian font-mono font-semibold text-xs uppercase tracking-eyebrow py-4 transition-colors mt-2">
+          Confirm Free Pass →
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-[110] hidden bg-volt text-obsidian px-6 py-4 shadow-2xl border border-obsidian/20 max-w-sm">
+    <div class="font-mono text-xs font-semibold uppercase tracking-eyebrow">PASS RESERVED!</div>
+    <p id="toast-msg" class="text-xs mt-1 font-medium">See you at Phoenix Gym, Sector 22, Rohini!</p>
+  </div>
+
+  <!-- Relative Script -->
+  <script src="./script.js"></script>
+</body>
+</html>
